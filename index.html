@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102a43">
+  <meta name="description" content="ROUTELK helps you explore public transport routes in Sri Lanka.">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <title>ROUTELK — Your journey, simplified</title>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="ROUTELK home"><span class="brand-mark">R</span><span>ROUTE<span class="brand-accent">LK</span><small>YOUR JOURNEY, SIMPLIFIED</small></span></a>
+    <nav class="desktop-nav"><a href="#planner">Plan a journey</a><a href="#routes">Explore routes</a><a href="#contribute">Contribute</a></nav>
+    <button id="installBtn" class="button button-outline install-btn" hidden>Install app</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="pulse"></span> STARTING IN GALLE DISTRICT</span>
+        <h1>Go further.<br><span>Know your route.</span></h1>
+        <p>Find public transport information in one simple place. Plan with confidence and help keep local route information up to date.</p>
+        <a class="button button-light" href="#planner">Plan your journey <span aria-hidden="true">→</span></a>
+        <div class="hero-note">Buses · Trains · Expressway buses</div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="route-line"><i></i><i></i><i></i></div>
+        <div class="map-card"><div class="map-top"><span>JOURNEY PREVIEW</span><b>DEMO</b></div><div class="map-points"><span class="pin pin-start"></span><span class="map-dash"></span><span class="pin pin-end"></span></div><div class="map-labels"><strong>Galle</strong><strong>Matara</strong></div><div class="map-bottom"><span>Route information</span><span>↗</span></div></div>
+        <div class="floating-bus">🚌</div>
+      </div>
+    </section>
+
+    <section id="planner" class="section planner-section">
+      <div class="section-heading"><div><span class="eyebrow dark-eyebrow">JOURNEY PLANNER</span><h2>Where are you going?</h2><p>Search the routes currently listed in ROUTELK.</p></div><span class="live-pill"><i></i> Demo data</span></div>
+      <div class="planner-card">
+        <div class="field"><label for="from">FROM</label><input id="from" list="places" placeholder="e.g. Galle" autocomplete="off"></div>
+        <button id="swapBtn" class="swap-btn" aria-label="Swap locations" title="Swap locations">⇄</button>
+        <div class="field"><label for="to">TO</label><input id="to" list="places" placeholder="e.g. Colombo" autocomplete="off"></div>
+        <datalist id="places"><option>Galle</option><option>Matara</option><option>Colombo Fort</option><option>Makumbura</option><option>Hikkaduwa</option><option>Ambalangoda</option></datalist>
+        <button id="searchBtn" class="button button-primary search-button">Find routes <span>→</span></button>
+      </div>
+      <div class="notice"><span>ⓘ</span> Demo records are for testing the website only. Confirm all routes, departure times and fares with the transport operator before travelling.</div>
+      <div id="searchResults" class="results" aria-live="polite"></div>
+    </section>
+
+    <section id="routes" class="section explore-section">
+      <div class="section-heading"><div><span class="eyebrow dark-eyebrow">EXPLORE</span><h2>Find your way around</h2><p>Browse the transport information categories.</p></div></div>
+      <div class="filter-row" role="tablist" aria-label="Transport type">
+        <button class="filter active" data-type="all" role="tab" aria-selected="true">All routes</button>
+        <button class="filter" data-type="bus" role="tab" aria-selected="false">🚌 Buses</button>
+        <button class="filter" data-type="train" role="tab" aria-selected="false">🚆 Trains</button>
+        <button class="filter" data-type="expressway" role="tab" aria-selected="false">🛣 Expressway</button>
+      </div>
+      <div id="routeGrid" class="route-grid"></div>
+    </section>
+
+    <section id="contribute" class="section contribute-section">
+      <div class="contribute-copy"><span class="eyebrow dark-eyebrow">HELP IMPROVE ROUTELK</span><h2>Know a route?<br><span>Share what you know.</span></h2><p>Submit a route or suggest a correction. Submissions are saved as pending until reviewed by an administrator.</p><ul><li>Share useful local route knowledge</li><li>Suggest missing stops or route details</li><li>Help improve information quality</li></ul></div>
+      <form id="contributionForm" class="contribution-card">
+        <h3>Submit route information</h3>
+        <label>Your name<input name="name" required maxlength="70" placeholder="Name"></label>
+        <label>Transport type<select name="type" required><option value="bus">Bus</option><option value="train">Train</option><option value="expressway">Expressway bus</option></select></label>
+        <div class="two-fields"><label>From<input name="from" required maxlength="80" placeholder="Starting point"></label><label>To<input name="to" required maxlength="80" placeholder="Destination"></label></div>
+        <label>Route number / service name <span class="optional">(optional)</span><input name="number" maxlength="40" placeholder="e.g. Route or service name"></label>
+        <label>Stops or helpful details<textarea name="details" rows="3" maxlength="600" placeholder="List stops in order, source of information, or suggested correction"></textarea></label>
+        <button class="button button-primary" type="submit">Send for review <span>→</span></button>
+        <p class="form-foot">Please don't submit private information or unverified emergency announcements.</p>
+        <p id="formMessage" class="form-message" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="trust-strip"><div><span class="trust-icon">✓</span><strong>Community supported</strong><small>Suggestions reviewed before publishing</small></div><div><span class="trust-icon">⌖</span><strong>Galle first</strong><small>Expanding district by district</small></div><div><span class="trust-icon">↻</span><strong>Verification matters</strong><small>Dates and sources shown where available</small></div></section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">R</span><span>ROUTE<span class="brand-accent">LK</span><small>YOUR JOURNEY, SIMPLIFIED</small></span></a><p>ROUTELK is an independent transport information project. It is not an official government transport service.</p><div><a href="#planner">Plan</a><a href="#routes">Routes</a><a href="#contribute">Contribute</a><button id="adminOpen" class="text-button">Admin demo</button></div><small>© <span id="year"></span> ROUTELK · Version 1.0 prototype</small></footer>
+
+  <dialog id="adminDialog" class="admin-dialog">
+    <div class="admin-head"><div><span class="eyebrow dark-eyebrow">LOCAL PROTOTYPE</span><h2>Submission review</h2></div><button id="adminClose" class="close-btn" aria-label="Close">×</button></div>
+    <p class="admin-warning">Demo admin panel: this review is stored only in this browser. It is not secure authentication and must be replaced with server-side admin access before launch.</p>
+    <div id="submissionList"></div>
+    <div class="admin-actions"><button id="exportBtn" class="button button-outline">Export submissions (JSON)</button><button id="clearBtn" class="text-button danger-text">Clear local demo data</button></div>
+  </dialog>
+  <script src="/app.js"></script>
+</body>
+</html>

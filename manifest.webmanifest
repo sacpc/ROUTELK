@@ -1,0 +1,17 @@
+{
+  "name": "ROUTELK \u2014 Your journey, simplified",
+  "short_name": "ROUTELK",
+  "description": "Explore public transport route information in Sri Lanka.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f6f9fa",
+  "theme_color": "#102a43",
+  "icons": [
+    {
+      "src": "/assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
