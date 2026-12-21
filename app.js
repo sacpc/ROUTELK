@@ -91,3 +91,46 @@ let installPrompt=null;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;$("#installBtn").hidden=false});
 $("#installBtn").addEventListener("click",async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$("#installBtn").hidden=true});
 if("serviceWorker" in navigator && location.protocol!=="file:"){window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}))}
+
+
+// Accessible theme preference: Light, Dark, or follow the operating system.
+(()=>{
+  const root=document.documentElement;
+  const toggle=document.querySelector("#themeToggle");
+  const menu=document.querySelector("#themeMenu");
+  const icon=document.querySelector("#themeIcon");
+  if(!toggle||!menu||!icon)return;
+  const preferenceKey="routelk_theme_preference_v1";
+  const media=window.matchMedia("(prefers-color-scheme: dark)");
+  const valid=["light","dark","system"];
+  let preference="system";
+  try{const saved=localStorage.getItem(preferenceKey);if(valid.includes(saved))preference=saved}catch{}
+  function applyTheme(){
+    const effective=preference==="system"?(media.matches?"dark":"light"):preference;
+    root.dataset.theme=effective;
+    root.style.colorScheme=effective;
+    icon.textContent=effective==="dark"?"☾":effective==="light"?"☀":"◐";
+    toggle.setAttribute("aria-label","Colour theme: "+preference+". Choose theme");
+    menu.querySelectorAll("[data-theme-choice]").forEach(button=>{
+      button.setAttribute("aria-checked",String(button.dataset.themeChoice===preference));
+    });
+    const meta=document.querySelector('meta[name="theme-color"]');
+    if(meta)meta.content=effective==="dark"?"#0c1b27":"#102a43";
+  }
+  function closeMenu(){menu.hidden=true;toggle.setAttribute("aria-expanded","false")}
+  toggle.addEventListener("click",()=>{
+    const opening=menu.hidden;
+    menu.hidden=!opening;
+    toggle.setAttribute("aria-expanded",String(opening));
+  });
+  menu.querySelectorAll("[data-theme-choice]").forEach(button=>button.addEventListener("click",()=>{
+    preference=button.dataset.themeChoice;
+    try{localStorage.setItem(preferenceKey,preference)}catch{}
+    applyTheme();closeMenu();toggle.focus();
+  }));
+  document.addEventListener("click",event=>{if(!event.target.closest(".theme-control"))closeMenu()});
+  document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!menu.hidden){closeMenu();toggle.focus()}});
+  if(media.addEventListener)media.addEventListener("change",()=>{if(preference==="system")applyTheme()});
+  else if(media.addListener)media.addListener(()=>{if(preference==="system")applyTheme()});
+  applyTheme();
+})();
