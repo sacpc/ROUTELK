@@ -17,8 +17,8 @@ const routes=[
 {id:"bus-17-2a",type:"bus",number:"17/2-A",from:"Galle",to:"Sooriyawewa",stops:["Galle","Sooriyawewa"],status:"Route listed · times unverified",source:"Southern Provincial Road Passenger Transport Authority",verified:"Authority route directory",description:"Galle–Sooriyawewa route."},
 {id:"bus-32-9",type:"bus",number:"32/9",from:"Tangalle",to:"Galle",stops:["Tangalle","Matara","Weligama","Galle"],status:"Route listed · times unverified",source:"Southern Provincial Road Passenger Transport Authority",verified:"Authority route directory",description:"Tangalle–Galle route."},
 {id:"train-galle-colombo",type:"train",number:"Coast Line",from:"Galle",to:"Colombo Fort",stops:["Galle","Hikkaduwa","Ambalangoda","Aluthgama","Kalutara South","Panadura","Colombo Fort"],status:"Coast Line · check current timetable",source:"Sri Lanka Railways",verified:"Official railway timetable page",description:"Major stations only; individual trains may skip stops."},
-{id:"train-galle-matara",type:"train",number:"Coast Line",from:"Galle",to:"Matara",stops:["Galle","Habaraduwa","Ahangama","Weligama","Matara"],status:"Coast Line · check current timetable",source:"Sri Lanka Railways",verified:"Official railway timetable page",description:"Major stations only; individual trains may skip stops."},
-{id:"train-matara-galle",type:"train",number:"Coast Line",from:"Matara",to:"Galle",stops:["Matara","Weligama","Ahangama","Habaraduwa","Galle"],status:"Coast Line · check current timetable",source:"Sri Lanka Railways",verified:"Official railway timetable page",description:"Major stations only; individual trains may skip stops."},
+{id:"train-galle-matara",type:"train",number:"Coast Line",from:"Galle",to:"Matara",stops:["Galle","Katugoda","Unawatuna","Talpe","Habaraduwa","Koggala","Kathaluwa","Ahangama","Midigama","Kumbalgama","Weligama","Polwathumodara","Mirissa","Kamburugamuwa","Walgama","Matara"],status:"Coast Line · check current timetable",source:"Sri Lanka Railways",verified:"Official railway timetable page",description:"Major stations only; individual trains may skip stops."},
+{id:"train-matara-galle",type:"train",number:"Coast Line",from:"Matara",to:"Galle",stops:["Matara","Walgama","Kamburugamuwa","Mirissa","Polwathumodara","Weligama","Kumbalgama","Midigama","Ahangama","Kathaluwa","Koggala","Habaraduwa","Talpe","Unawatuna","Katugoda","Galle"],status:"Coast Line · check current timetable",source:"Sri Lanka Railways",verified:"Official railway timetable page",description:"Major stations only; individual trains may skip stops."},
 {id:"train-colombo-galle",type:"train",number:"Coast Line",from:"Colombo Fort",to:"Galle",stops:["Colombo Fort","Panadura","Kalutara South","Aluthgama","Ambalangoda","Hikkaduwa","Galle"],status:"Coast Line · check current timetable",source:"Sri Lanka Railways",verified:"Official railway timetable page",description:"Major stations only; individual trains may skip stops."},
 
 {id:"bus-350-return",type:"bus",number:"350",from:"Matara",to:"Galle",stops:["Matara","Mirissa","Weligama","Ahangama","Galle"],status:"Route listed · times unverified",source:"Southern Provincial Road Passenger Transport Authority",verified:"Authority route directory",description:"Return direction of the Galle–Matara coastal route."},
@@ -28,6 +28,17 @@ const routes=[
 {id:"bus-529-return",type:"bus",number:"529",from:"Galle",to:"Imaduwa",stops:["Galle","Imaduwa"],status:"Route listed · times unverified",source:"Southern Provincial Road Passenger Transport Authority",verified:"Authority route directory",description:"Return direction of the Imaduwa–Galle route."},
 {id:"expressway-coming-soon",type:"expressway",number:"Coming Soon",from:"Galle",to:"Islandwide",stops:["Galle","Islandwide"],status:"Coming Soon",source:"Expressway services will be added in a future update",verified:null,description:"Expressway bus routes are not available in this release."}
 ];
+
+const route350Stages=[
+["Galle",0,0],["Sri Langama Provincial Office",34,1.7],["Dewata Junction",44,2.9],["Unawatuna Teaching College",56,4.7],["Dalawella",69,7.2],["Thalpe",82,9.7],["Habaraduwa Bus Stand",95,12.5],["Koggala Main Gate",108,14.4],["Kathaluwa",115,16.5],["Welhengoda",123,17.7],["Ahangama New Bus Stand",131,19.5],["Gowiyapana Sub Post Office",139,20.9],["Midigama Market Place",147,22.4],["Kubalgama Junction",155,24.7],["Weligama Bus Stand",163,27.7],["Weligama Pohora Gabadaawa",170,29.2],["Polathumodara",177,30.9],["Mirissa Junction",185,32.9],["Talaramba School",192,35.6],["Kamburugamuwa Junction",200,37.6],["Walgama Junction",207,39.9],["Nupe Junction",215,42.4],["Matara",223,44.3]
+];
+const routeContacts={
+busStand:{name:"Galle Central Bus Stand",phone:"+94 91 223 4191",note:"Directory-listed contact; please confirm by calling."},
+sprpta:{name:"SPRPTA Head Office, Galle",phone:"+94 91 223 4237",alt:"+94 91 222 7073",note:"Official SPRPTA contact page."},
+sprptaGalle:{name:"SPRPTA Galle District Office",phone:"+94 91 222 2712",alt:"+94 91 302 1250",note:"First Floor, Galle Bus Stand."},
+railway:{name:"Galle Railway Station",phone:"+94 91 223 4945",alt:"+94 91 223 2271",note:"Coast Line station contact / reservation counter respectively."}
+};
+
 let activeType = "all";
 const $ = (s) => document.querySelector(s);
 const escapeHTML = (s="") => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -65,8 +76,23 @@ $("#busDialogClose").addEventListener("click",()=>$("#busDialog").close());
 
 function renderRoutes(list=routes){
   const filtered=list.filter(r=>activeType==="all"||r.type===activeType);
-  $("#routeGrid").innerHTML=filtered.map(r=>`<article class="route-card"><div class="route-card-top"><span class="route-icon">${typeIcon(r.type)}</span><span class="tag">${typeLabel(r.type)}</span></div><h3>${escapeHTML(r.from)} → ${escapeHTML(r.to)}</h3><p>${escapeHTML(r.number)}</p><div class="route-meta"><span>${r.stops.length} listed stops</span><span class="status">● ${escapeHTML(r.status)}</span></div><p>${escapeHTML(r.source)}</p></article>`).join("");
+  $("#routeGrid").innerHTML=filtered.map(r=>`<article class="route-card" data-route-id="${r.id}" tabindex="0" role="button" aria-label="View ${escapeHTML(r.from)} to ${escapeHTML(r.to)} route details"><div class="route-card-top"><span class="route-icon">${typeIcon(r.type)}</span><span class="tag">${typeLabel(r.type)}</span></div><h3>${escapeHTML(r.from)} → ${escapeHTML(r.to)}</h3><p>${escapeHTML(r.number)}</p><div class="route-meta"><span>${r.stops.length} listed stops</span><span class="status">● ${escapeHTML(r.status)}</span></div><p>${escapeHTML(r.source)}</p></article>`).join("");
 }
+
+function contactCard(contact){
+  return '<div class="route-contact"><div><strong>'+escapeHTML(contact.name)+'</strong><small>'+escapeHTML(contact.note)+'</small></div><a href="tel:'+contact.phone.replace(/[^+0-9]/g,"")+'">'+escapeHTML(contact.phone)+'</a>'+(contact.alt?'<a class="route-alt-phone" href="tel:'+contact.alt.replace(/[^+0-9]/g,"")+'">'+escapeHTML(contact.alt)+'</a>':'')+'</div>';
+}
+function openRouteDetail(id){
+  const r=routes.find(x=>x.id===id);if(!r)return;
+  const isBus=r.type==="bus",isTrain=r.type==="train",is350=r.number==="350"&&r.from==="Galle";
+  const contactHtml=isBus?[routeContacts.busStand,routeContacts.sprptaGalle,routeContacts.sprpta].map(contactCard).join(""):isTrain?[routeContacts.railway].map(contactCard).join("");
+  const stopsHtml=is350?'<div class="fare-table-wrap"><table class="fare-table"><thead><tr><th>Stop / fare stage</th><th>Fare (Rs.)</th><th>Distance</th></tr></thead><tbody>'+route350Stages.map(function(s,i){return '<tr><td>'+(i+1)+'. '+escapeHTML(s[0])+'</td><td>'+s[1].toFixed(2)+'</td><td>'+s[2].toFixed(1)+' km</td></tr>'}).join("")+'</tbody></table></div>':'<ol class="route-stop-list">'+r.stops.map(function(s){return '<li>'+escapeHTML(s)+'</li>'}).join("")+'</ol><p class="route-muted">'+(isTrain?'These are station points on the Coast Line; not every train stops at every station.':'These are main route points, not a confirmed list of every bus stop.')+'</p>';
+  const timingHtml=is350?'<div class="route-info-grid"><div><small>Official route distance</small><strong>44.30 km</strong></div><div><small>Published journey duration</small><strong>About 100 minutes</strong></div><div><small>Route fare stage table</small><strong>Updated 06 Jul 2026</strong></div></div>':'<div class="timetable-note"><strong>Departure timetable not verified in ROUTELK yet.</strong><br>Bus count, next departure and waiting-time estimates are not currently published here. Please call the listed contact or check the official transport source. Live waiting times will appear only after a reliable live feed is connected.</div>';
+  const sourceLink=isBus?'<a href="https://www.sprpta.lk/farestages.php?routenumber=350" target="_blank" rel="noopener">Official Route 350 fare stages</a> · <a href="https://spgps.lk/" target="_blank" rel="noopener">SPRPTA live bus map</a>':'<a href="https://railway.gov.lk/web/index.php?Itemid=&catid=49&id=172%3Acoast-line&lang=en&option=com_content&view=article" target="_blank" rel="noopener">Sri Lanka Railways Coast Line station directory</a> · <a href="https://seatreservation.railway.gov.lk/mtktwebslr/ticketprintinglocations" target="_blank" rel="noopener">Station contact directory</a>';
+  $("#routeDetail").innerHTML='<div class="route-detail-head"><div><span class="tag">'+typeLabel(r.type)+' · '+escapeHTML(r.number)+'</span><h2>'+escapeHTML(r.from)+' → '+escapeHTML(r.to)+'</h2><p>'+escapeHTML(r.description||"Route information")+'</p></div><span class="route-detail-icon">'+typeIcon(r.type)+'</span></div><div class="route-detail-section"><h3>Service information</h3>'+timingHtml+'</div><div class="route-detail-section"><h3>'+(is350?'Official fare stages and stops':'Main route stops / stations')+'</h3>'+stopsHtml+'</div><div class="route-detail-section"><h3>Contact for confirmation</h3><div class="route-contact-list">'+contactHtml+'</div></div><div class="route-detail-section"><h3>Sources</h3><p class="route-source-links">'+sourceLink+'</p><p class="route-muted">ROUTELK separates verified published details from information that is not yet available. Contact numbers can change; please report outdated details.</p></div>';
+  $("#routeDialog").showModal();
+}
+
 function findRoutes(){
   const from=$("#from").value.trim().toLowerCase(),to=$("#to").value.trim().toLowerCase();
   if(!from&&!to){$("#searchResults").innerHTML='<div class="empty-state">Enter a starting point or destination to search.</div>';return}
@@ -78,6 +104,9 @@ function findRoutes(){
   $("#searchResults").innerHTML=`<h3 class="result-title">${matches.length} matching route${matches.length===1?"":"s"}</h3>`+(matches.length?`<div class="result-list">${matches.map(r=>`<article class="result-item"><div><span class="tag">${typeLabel(r.type)}</span><strong style="display:block;margin-top:7px">${escapeHTML(r.from)} → ${escapeHTML(r.to)}</strong><p>${escapeHTML(r.stops.join(" · "))}</p><p>${escapeHTML(r.source)}</p></div><span class="status">Demo</span></article>`).join("")}</div>`:'<div class="empty-state">No matching bus or train route found. Try another place or submit a route suggestion below.</div>')+`<div class="notice">Route directory information only. Confirm current stops, departures and fares with the operator before travelling.</div>`;
 }
 $("#searchBtn").addEventListener("click",findRoutes);
+$("#searchResults").addEventListener("click",e=>{const card=e.target.closest("[data-route-id]");if(card)openRouteDetail(card.dataset.routeId)});
+$("#searchResults").addEventListener("keydown",e=>{const card=e.target.closest("[data-route-id]");if(card&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openRouteDetail(card.dataset.routeId)}});
+$("#routeDialogClose").addEventListener("click",()=>$("#routeDialog").close());
 $("#from").addEventListener("keydown",e=>{if(e.key==="Enter")findRoutes()});
 $("#to").addEventListener("keydown",e=>{if(e.key==="Enter")findRoutes()});
 $("#swapBtn").addEventListener("click",()=>{const a=$("#from").value;$("#from").value=$("#to").value;$("#to").value=a});
