@@ -33,7 +33,7 @@
         <h1>Go further.<br><span>Know your route.</span></h1>
         <p>Find public transport information in one simple place. Plan with confidence and help keep local route information up to date.</p>
         <a class="button button-light" href="#planner">Plan your journey <span aria-hidden="true">→</span></a>
-        <div class="hero-note">Buses · Trains · Expressway buses</div>
+        <div class="hero-note">Buses · Trains · Expressway coming soon</div>
       </div>
       <div class="hero-art" aria-hidden="true">
         <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
@@ -52,7 +52,7 @@
         <datalist id="places"><option>Galle</option><option>Matara</option><option>Colombo Fort</option><option>Makumbura</option><option>Hikkaduwa</option><option>Ambalangoda</option></datalist>
         <button id="searchBtn" class="button button-primary search-button">Find routes <span>→</span></button>
       </div>
-      <div class="notice"><span>ⓘ</span> Demo records are for testing the website only. Confirm all routes, departure times and fares with the transport operator before travelling.</div>
+      <div class="notice"><span>ⓘ</span> Route directory information is provided for journey planning. Confirm exact stops, departure times and fares with the operator before travelling.</div>
       <div id="searchResults" class="results" aria-live="polite"></div>
     </section>
 
@@ -62,15 +62,15 @@
         <button class="filter active" data-type="all" role="tab" aria-selected="true">All routes</button>
         <button class="filter" data-type="bus" role="tab" aria-selected="false">🚌 Buses</button>
         <button class="filter" data-type="train" role="tab" aria-selected="false">🚆 Trains</button>
-        <button class="filter" data-type="expressway" role="tab" aria-selected="false">🛣 Expressway</button>
+        <button class="filter" data-type="expressway" role="tab" aria-selected="false">🛣 Expressway · Coming Soon</button>
       </div>
       <div id="routeGrid" class="route-grid"></div>
     </section>
 
 
     <section id="buses" class="section bus-section">
-      <div class="section-heading"><div><span class="eyebrow dark-eyebrow">BUS EXPLORER</span><h2>Choose your bus</h2><p>Browse bus records linked to routes. Demo listings are clearly marked until operators verify them.</p></div><span class="live-pill"><i></i> <span id="busCount">0</span> demo listings</span></div>
-      <div class="bus-tools"><label class="bus-search"><span>⌕</span><input id="busSearch" type="search" placeholder="Search route, bus name or destination" aria-label="Search buses"></label><div class="bus-filters"><button class="bus-filter active" data-bus-type="all">All</button><button class="bus-filter" data-bus-type="normal">Normal</button><button class="bus-filter" data-bus-type="semi">Semi-luxury</button><button class="bus-filter" data-bus-type="luxury">Luxury</button></div></div>
+      <div class="section-heading"><div><span class="eyebrow dark-eyebrow">BUS EXPLORER</span><h2>Choose your bus</h2><p>Browse bus route numbers and their main route points. Departure times and individual vehicle details are not confirmed yet.</p></div><span class="live-pill"><i></i> <span id="busCount">0</span> bus routes</span></div>
+      <div class="bus-tools"><label class="bus-search"><span>⌕</span><input id="busSearch" type="search" placeholder="Search route number or destination" aria-label="Search buses"></label><div class="bus-filters"><button class="bus-filter active" data-bus-type="all">All bus routes</button></div></div>
       <div id="busGrid" class="bus-grid"></div>
       <p class="image-credit">Illustrative transport photographs from Wikimedia Commons. Photos are not proof of the exact vehicle listed. <a href="https://commons.wikimedia.org/wiki/Category:Buses_in_Sri_Lanka" target="_blank" rel="noopener">View photo sources</a>.</p>
     </section>
