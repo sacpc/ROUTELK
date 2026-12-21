@@ -1,4 +1,4 @@
-const CACHE="routelk-v2-theme-static";
+const CACHE="routelk-v3-green-black";
 const ASSETS=["/","/index.html","/styles.css","/app.js","/manifest.webmanifest","/assets/icon.svg"];
 self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS))));
 self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k))))));
