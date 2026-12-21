@@ -14,6 +14,39 @@ const typeLabel = t => ({bus:"Bus",train:"Train",expressway:"Expressway bus"}[t]
 const typeIcon = t => ({bus:"🚌",train:"🚆",expressway:"🛣️"}[t] || "🧭");
 function getSubmissions(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]")}catch{return []}}
 function saveSubmissions(items){localStorage.setItem(STORAGE_KEY,JSON.stringify(items))}
+
+const busRecords = [
+  {id:"demo-bus-a",label:"Demo bus listing 01",route:"Galle – Hikkaduwa",routeCode:"Not verified",from:"Galle",to:"Hikkaduwa",type:"normal",operator:"Operator not confirmed",registration:"Not provided",stops:["Galle","Boossa","Rathgama","Hikkaduwa"],photo:"https://commons.wikimedia.org/wiki/Special:FilePath/LANKA_ASHOK_LEYLAND_BUS_AT_GALLE_SRI_LANKA_JAN_2013_(8493783409).jpg?width=1100",photoCredit:"Stephen Mason / Wikimedia Commons · CC BY-SA 2.0",source:"https://commons.wikimedia.org/wiki/File:LANKA_ASHOK_LEYLAND_BUS_AT_GALLE_SRI_LANKA_JAN_2013_(8493783409).jpg"},
+  {id:"demo-bus-b",label:"Demo bus listing 02",route:"Galle – Matara",routeCode:"Not verified",from:"Galle",to:"Matara",type:"semi",operator:"Operator not confirmed",registration:"Not provided",stops:["Galle","Ahangama","Weligama","Matara"],photo:"https://commons.wikimedia.org/wiki/Special:FilePath/LANKA_ASHOK_LEYLAND_PUBLIC_BUS_AT_GALLE_RAILWAY_STATION_SRI_LANKA_JAN_2013_(8553472957).jpg?width=1100",photoCredit:"Stephen Mason / Wikimedia Commons · CC BY-SA 2.0",source:"https://commons.wikimedia.org/wiki/File:LANKA_ASHOK_LEYLAND_PUBLIC_BUS_AT_GALLE_RAILWAY_STATION_SRI_LANKA_JAN_2013_(8553472957).jpg"},
+  {id:"demo-bus-c",label:"Demo bus listing 03",route:"Galle – Colombo",routeCode:"Not verified",from:"Galle",to:"Colombo",type:"normal",operator:"Operator not confirmed",registration:"Not provided",stops:["Galle","Hikkaduwa","Ambalangoda","Aluthgama","Panadura","Colombo"],photo:"https://commons.wikimedia.org/wiki/Special:FilePath/SLTB_inter-city_bus_(7568869668).jpg?width=1100",photoCredit:"Shankar S. / Wikimedia Commons",source:"https://commons.wikimedia.org/wiki/File:SLTB_inter-city_bus_(7568869668).jpg"},
+  {id:"demo-bus-d",label:"Demo bus listing 04",route:"Galle – Makumbura",routeCode:"Not verified",from:"Galle",to:"Makumbura",type:"luxury",operator:"Operator not confirmed",registration:"Not provided",stops:["Galle","Makumbura"],photo:"https://commons.wikimedia.org/wiki/Special:FilePath/LANKA_ASHOK_LEYLAND_PUBLIC_BUSSES_AT_GALLE_SRI_LANKA_JAN_2013_(8553513929).jpg?width=1100",photoCredit:"Stephen Mason / Wikimedia Commons · CC BY-SA 2.0",source:"https://commons.wikimedia.org/wiki/File:LANKA_ASHOK_LEYLAND_PUBLIC_BUSSES_AT_GALLE_SRI_LANKA_JAN_2013_(8553513929).jpg"}
+];
+let activeBusType="all";
+function renderBuses(){
+  const query=($("#busSearch")?.value||"").trim().toLowerCase();
+  const list=busRecords.filter(b=>(activeBusType==="all"||b.type===activeBusType)&&[b.label,b.route,b.from,b.to,b.operator].join(" ").toLowerCase().includes(query));
+  $("#busCount").textContent=busRecords.length;
+  $("#busGrid").innerHTML=list.length?list.map(b=>`<article class="bus-card" data-bus-id="${b.id}" tabindex="0" role="button" aria-label="View ${escapeHTML(b.label)} details">
+    <div class="bus-photo"><img src="${b.photo}" alt="Sri Lankan public bus photograph" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&w=1000&q=80'"><span class="bus-photo-badge">PHOTO REFERENCE</span></div>
+    <div class="bus-card-body"><span class="tag">${typeLabel("bus")} · ${b.type==="normal"?"Normal":b.type==="semi"?"Semi-luxury":"Luxury"} (demo)</span><h3>${escapeHTML(b.label)}</h3><p>${escapeHTML(b.route)}</p><p>Bus registration and operator details not yet verified.</p><div class="bus-card-foot"><span>Route stops: ${b.stops.length}</span><button class="bus-open" type="button">View details →</button></div></div></article>`).join(""):'<div class="empty-state">No demo bus listings match your search.</div>';
+  $("#busGrid").querySelectorAll("[data-bus-id]").forEach(card=>{
+    const open=()=>showBusDetail(card.dataset.busId);
+    card.addEventListener("click",e=>{if(e.target.closest("button")||e.target===card)open()});
+    card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}});
+  });
+}
+function showBusDetail(id){
+  const b=busRecords.find(x=>x.id===id);if(!b)return;
+  $("#busDetail").innerHTML=`<div class="bus-detail-hero"><img src="${b.photo}" alt="Sri Lankan bus reference photograph" onerror="this.src='https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&w=1000&q=80'"><div class="bus-detail-title"><span class="tag">DEMO RECORD · NOT VERIFIED</span><h2>${escapeHTML(b.label)}</h2><p>${escapeHTML(b.route)}</p><p>This is a sample profile to demonstrate ROUTELK's bus information layout. It does not identify a specific operating vehicle.</p><div class="bus-detail-stats"><div class="bus-stat"><small>Bus category</small><strong>${b.type==="normal"?"Normal":b.type==="semi"?"Semi-luxury":"Luxury"} · sample</strong></div><div class="bus-stat"><small>Route code</small><strong>${escapeHTML(b.routeCode)}</strong></div><div class="bus-stat"><small>Registration</small><strong>${escapeHTML(b.registration)}</strong></div><div class="bus-stat"><small>Operator</small><strong>${escapeHTML(b.operator)}</strong></div></div></div></div>
+  <div class="bus-detail-section"><h3>Route stops</h3><div class="stop-list">${b.stops.map((s,i)=>`<span class="stop-chip">${i+1}. ${escapeHTML(s)}</span>`).join("")}</div></div>
+  <div class="bus-detail-section"><h3>Timetable & arrival information</h3><div class="timetable-note"><strong>No verified timetable is available for this demo listing.</strong><br>Departure times, fares and arrival estimates will be added after confirmation from the operator or transport authority. ROUTELK does not calculate a fake live position.</div></div>
+  <p class="bus-source">Photo credit: ${escapeHTML(b.photoCredit)} · <a href="${b.source}" target="_blank" rel="noopener">View original photo source</a></p>`;
+  $("#busDialog").showModal();
+}
+$("#busSearch").addEventListener("input",renderBuses);
+document.querySelectorAll(".bus-filter").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".bus-filter").forEach(x=>x.classList.remove("active"));btn.classList.add("active");activeBusType=btn.dataset.busType;renderBuses()}));
+$("#busDialogClose").addEventListener("click",()=>$("#busDialog").close());
+
 function renderRoutes(list=routes){
   const filtered=list.filter(r=>activeType==="all"||r.type===activeType);
   $("#routeGrid").innerHTML=filtered.map(r=>`<article class="route-card"><div class="route-card-top"><span class="route-icon">${typeIcon(r.type)}</span><span class="tag">${typeLabel(r.type)}</span></div><h3>${escapeHTML(r.from)} → ${escapeHTML(r.to)}</h3><p>${escapeHTML(r.number)}</p><div class="route-meta"><span>${r.stops.length} listed stops</span><span class="status">● ${escapeHTML(r.status)}</span></div><p>${escapeHTML(r.source)}</p></article>`).join("");
@@ -53,6 +86,7 @@ $("#exportBtn").addEventListener("click",()=>{const blob=new Blob([JSON.stringif
 $("#clearBtn").addEventListener("click",()=>{if(confirm("Clear all locally saved demo submissions?")){localStorage.removeItem(STORAGE_KEY);renderAdmin()}});
 $("#year").textContent=new Date().getFullYear();
 renderRoutes();
+renderBuses();
 let installPrompt=null;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;$("#installBtn").hidden=false});
 $("#installBtn").addEventListener("click",async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$("#installBtn").hidden=true});
