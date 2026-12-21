@@ -1,9 +1,12 @@
-# ROUTELK v1.0 — low-budget PWA prototype
+# ROUTELK v2.0 preview — bus explorer PWA
 
 A responsive, installable-web-app prototype for public transport route information, starting with Galle District.
 
 ## Included
 - Responsive passenger-facing interface
+- Bus Explorer with searchable demo listings and bus-category filters
+- Individual bus detail profiles with route-stop lists and photo credits
+- Timetable and operator details clearly marked unverified until confirmed
 - Route search across ordered stops
 - Bus, train and expressway categories
 - Route contribution form
@@ -13,8 +16,8 @@ A responsive, installable-web-app prototype for public transport route informati
 - Supabase starter schema in `supabase/schema.sql`
 
 ## Important prototype limitations
-- All route cards are illustrative DEMO records, not verified operating routes.
-- No live departure times, fares, GPS tracking, booking or official API integration.
+- All route cards and bus listings are illustrative DEMO records, not verified operating routes. Bus photos are reference images and do not identify the actual listed vehicle.
+- No live departure times, fares, GPS tracking, booking or official API integration. Bus timetable and operator details are not verified.
 - Form submissions and demo approvals are stored in the current browser only (localStorage).
 - The admin demo is not authentication and is not safe for a public production launch.
 - The Supabase schema is a starting point; production admin roles, stronger RLS policies, abuse prevention, privacy notice and server-side validation are still required.
@@ -27,6 +30,9 @@ A responsive, installable-web-app prototype for public transport route informati
 4. To test PWA installation, use localhost or deploy over HTTPS. `file://` does not support service workers.
 
 Alternatively, use VS Code Live Server.
+
+## Photo attribution
+The bus explorer uses reference photographs hosted by Wikimedia Commons. Each listing links to its original file page; retain the photographer credit and applicable Creative Commons license terms when reusing these images.
 
 ## Before public launch
 1. Verify every route, stop sequence, operating day and timetable with the relevant operator or official authority.
