@@ -14,6 +14,14 @@
   <header class="topbar">
     <a class="brand" href="#" aria-label="ROUTELK home"><span class="brand-mark">R</span><span>ROUTE<span class="brand-accent">LK</span><small>YOUR JOURNEY, SIMPLIFIED</small></span></a>
     <nav class="desktop-nav"><a href="#planner">Plan a journey</a><a href="#routes">Explore routes</a><a href="#buses">Bus explorer</a><a href="#contribute">Contribute</a></nav>
+    <div class="theme-control">
+      <button id="themeToggle" class="theme-toggle" type="button" aria-label="Choose colour theme" aria-haspopup="true" aria-expanded="false"><span id="themeIcon" aria-hidden="true">◐</span><span class="theme-toggle-label">Theme</span><span aria-hidden="true">⌄</span></button>
+      <div id="themeMenu" class="theme-menu" role="menu" aria-label="Colour theme" hidden>
+        <button type="button" role="menuitemradio" aria-checked="false" data-theme-choice="light"><span aria-hidden="true">☀</span> Light</button>
+        <button type="button" role="menuitemradio" aria-checked="false" data-theme-choice="dark"><span aria-hidden="true">☾</span> Dark</button>
+        <button type="button" role="menuitemradio" aria-checked="true" data-theme-choice="system"><span aria-hidden="true">◐</span> System</button>
+      </div>
+    </div>
     <button id="installBtn" class="button button-outline install-btn" hidden>Install app</button>
   </header>
 
